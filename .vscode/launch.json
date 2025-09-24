@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: Run module (-m, prompt)",
+      "type": "python",
+      "request": "launch",
+      "module": "${input:moduleName}",            // runs: python -m <module>
+      "cwd": "${workspaceFolder}",               // project root
+      "justMyCode": true,
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env",      // optional
+      "args": "${input:moduleArgs}"              // optional extra args
+    }
+  ],
+  "inputs": [
+    {
+      "id": "moduleName",
+      "type": "promptString",
+      "description": "Module to run (e.g. scripts.download_subsets, app.main, pytest)",
+      "default": "pytest"
+    },
+    {
+      "id": "moduleArgs",
+      "type": "promptString",
+      "description": "Args (optional, e.g. -k test_something or --flag)",
+      "default": ""
+    }
+  ]
+}

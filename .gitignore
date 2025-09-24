@@ -1,3 +1,17 @@
+# python / uv
+.venv/
+uv.lock
+
+# data/cache
+data/*
+!data/.gitkeep
+
+# vscode
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
