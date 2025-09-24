@@ -1,8 +1,10 @@
 import numpy as np
 import plotly.express as px
+from plotly.graph_objects import Figure
+from pandas import DataFrame
 
 
-def hr_diagram(df):
+def hr_diagram(df: DataFrame) -> Figure:
     # Absolute magnitude Mg ~ G + 5*log10(parallax/1000) + 5  (parallax in mas -> kpc conversion)
     # Simple approximation; for small distances parallax (mas) → distance (pc) ~ 1000/parallax
     dist_pc = 1000.0 / df["parallax"]
@@ -19,7 +21,7 @@ def hr_diagram(df):
     return fig
 
 
-def sky_scatter(df):
+def sky_scatter(df: DataFrame) -> Figure:
     # RA/Dec scatter; could convert to Galactic for Aitoff later
     fig = px.scatter(
         df,
@@ -32,7 +34,7 @@ def sky_scatter(df):
     return fig
 
 
-def pm_quiver(df, n=3000):
+def pm_quiver(df: DataFrame, n: int = 3000) -> Figure:
     d = df.sample(min(len(df), n), random_state=42)
     fig = px.scatter(
         d,

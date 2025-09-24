@@ -1,5 +1,4 @@
 import os
-import io
 import pandas as pd
 import streamlit as st
 from astroquery.gaia import Gaia
