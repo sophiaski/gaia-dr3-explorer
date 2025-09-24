@@ -1,5 +1,4 @@
 import os
-import io
 import pandas as pd
 import streamlit as st
 from astroquery.gaia import Gaia
@@ -40,7 +39,7 @@ with st.sidebar:
     run = st.button("Run query")
 
 
-@st.cache_data(show_spinner=True)
+@st.cache_data(show_spinner=True)d
 def run_adql(query: str) -> pd.DataFrame:
     # ESA Gaia TAP mirror (astroquery handles URL)
     job = Gaia.launch_job_async(query)
